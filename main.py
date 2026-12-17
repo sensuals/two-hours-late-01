@@ -27,8 +27,17 @@ def check_entry(text: str) -> None:
         raise ValueError("entry must not be only whitespace")
 
 
+def check_scenario(text: str) -> None:
+    lowered = text.lower()
+    if "boss" not in lowered:
+        raise ValueError("entry must address the boss")
+    if "two hours late" not in lowered:
+        raise ValueError("entry must say two hours late")
+
+
 def main() -> None:
     check_entry(ENTRY)
+    check_scenario(ENTRY)
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)
     DESTINATION.write_text(ENTRY, encoding="utf-8")
 
